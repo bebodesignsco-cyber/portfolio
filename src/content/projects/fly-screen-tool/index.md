@@ -4,6 +4,13 @@ kind: case-study
 order: 2
 summary: A one-piece hand tool designed for injection moulding. It went into production.
 cover: { src: ./model.jpg, alt: "Red CAD model of a hand tool with a hooked blade and a hanging hole" }
+wireframe:
+  src: ./wireframe.png
+  alt: "Line drawing of a hand tool with a hooked blade, raised side walls and a hanging hole"
+  callouts:
+    - { text: Hooked blade, x: 84.7, y: 31.6, side: above }
+    - { text: Drafted walls, x: 48.2, y: 67.4, side: below }
+    - { text: Hanging hole, x: 17.5, y: 80.0, side: above }
 facts:
   - { label: Client, value: A hand tool company }
   - { label: Type, value: Freelance }

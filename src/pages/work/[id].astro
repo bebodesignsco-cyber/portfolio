@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Figure from '../../components/Figure.astro';
+import Wireframe from '../../components/Wireframe.astro';
 import TitleBlock from '../../components/TitleBlock.astro';
 
 export async function getStaticPaths() {
@@ -19,7 +20,7 @@ interface Props {
   next: CollectionEntry<'projects'>;
 }
 const { project, next } = Astro.props;
-const { title, summary, dark, cover, facts, sections, todo } = project.data;
+const { title, summary, dark, cover, wireframe, facts, sections, todo } = project.data;
 ---
 
 <Base title={title} description={summary} dark={dark}>
@@ -28,7 +29,8 @@ const { title, summary, dark, cover, facts, sections, todo } = project.data;
       <h1>{title}</h1>
       <p class="lede">{summary}</p>
     </header>
-    <Figure picture={{ ...cover, size: 'full' }} eager />
+    {wireframe && <Wireframe wireframe={wireframe} sizes="(max-width: 1320px) 94vw, 1240px" />}
+    <Figure picture={{ ...cover, size: 'full' }} eager={!wireframe} />
     <TitleBlock facts={facts} />
     {
       todo.length > 0 && (

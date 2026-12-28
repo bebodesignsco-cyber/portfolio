@@ -5,6 +5,14 @@ order: 3
 dark: true
 summary: A concept impact driver for hobbyists and home users, designed around how each control feels in the hand.
 cover: { src: ./hero.jpg, alt: "Black and silver impact driver with yellow controls and a socket fitted" }
+wireframe:
+  src: ./wireframe.png
+  alt: "Line drawing of the impact driver from behind, showing its chuck, trigger, textured grip and battery"
+  callouts:
+    - { text: Chuck, x: 83.5, y: 17.7, side: below }
+    - { text: Trigger, x: 53.0, y: 60.8, side: above }
+    - { text: Textured grip, x: 38.6, y: 68.1, side: below }
+    - { text: Battery, x: 69.0, y: 64.6, side: below }
 facts:
   - { label: Year, value: "2025" }
   - { label: Type, value: Monash University group project }

@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+
+// A labelled line drawing. Callout positions are percentages of the image.
+interface Props {
+  wireframe: NonNullable<CollectionEntry<'projects'>['data']['wireframe']>;
+  sizes: string;
+}
+const { wireframe, sizes } = Astro.props;
+const { src, alt, callouts } = wireframe;
+const widths = [480, 800, 1240, 2000].filter((w) => w < src.width).concat(src.width);
+---
+
+<div class="plate" style={`--ratio:${src.width / src.height}`}>
+  <Image src={src} alt={alt} widths={widths} sizes={sizes} loading="eager" fetchpriority="high" />
+  {
+    callouts.map((c) => (
+      <span class={`callout ${c.side}`} style={`left:${c.x}%;top:${c.y}%`} aria-hidden="true"><b>{c.text}</b></span>
+    ))
+  }
+</div>

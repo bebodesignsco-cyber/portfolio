@@ -47,21 +47,27 @@ figcaption { padding-top: 8px; }
 .logo { display: block; flex: none; height: 44px; width: auto; }
 .top nav { display: flex; gap: clamp(16px, 3vw, 34px); }
 
-/* Hero: the photo bleeds off the right edge */
-.hero { display: grid; grid-template-columns: minmax(0, 36fr) minmax(0, 64fr); gap: clamp(24px, 4vw, 60px); align-items: end; padding-left: max(16px, 3vw, (100vw - 1240px) / 2); }
+/* Hero: the drawing bleeds off the right edge */
+.hero { display: grid; grid-template-columns: minmax(0, 36fr) minmax(0, 64fr); gap: clamp(24px, 4vw, 60px); align-items: center; padding-left: max(16px, 3vw, (100vw - 1240px) / 2); }
 .intro { display: grid; gap: 18px; padding-bottom: 34px; }
+/* 61% makes the drawing 1.5 times the portrait's height, given the hero's 36:64 columns */
+.portrait { position: relative; width: 61%; container-type: inline-size; }
+.portrait img { width: 100%; }
+.portrait h1 { position: absolute; left: 5%; bottom: 5%; color: #fff; font-size: 23cqi; line-height: 0.9; }
 .intro .lede { font-weight: 550; }
 .actions { display: flex; align-items: center; gap: 22px; padding-top: 8px; }
 .callout-photo { text-decoration: none; display: block; }
 .plate { position: relative; }
 .plate img { width: 100%; }
+.dark .plate img { filter: invert(1); mix-blend-mode: lighten; }
+.study > .plate { width: min(100%, 78vh * var(--ratio)); margin: 0 auto 32px; }
 .plate-caption { display: block; padding: 8px 16px 0 0; }
 .callout { position: absolute; width: 0; height: 0; }
 .callout::before { content: ''; position: absolute; width: 9px; height: 9px; margin: -4.5px; border-radius: 50%; background: var(--accent); }
-.callout::after { content: ''; position: absolute; left: -0.5px; width: 1px; height: clamp(44px, 9vw, 130px); background: #fff; }
+.callout::after { content: ''; position: absolute; left: -0.5px; width: 1px; height: clamp(44px, 9vw, 130px); background: var(--ink); }
 .callout.above::after { bottom: 4px; }
 .callout.below::after { top: 4px; }
-.callout b { position: absolute; left: 0; transform: translateX(-50%); white-space: nowrap; background: #fff; color: #17191c; padding: 4px 9px; font: 13px/1.4 var(--mono); }
+.callout b { position: absolute; left: 0; transform: translateX(-50%); white-space: nowrap; background: var(--bg); color: var(--ink); border: 1px solid; padding: 4px 9px; font: 13px/1.4 var(--mono); }
 .callout.above b { bottom: clamp(48px, 9vw, 134px); }
 .callout.below b { top: clamp(48px, 9vw, 134px); }
 
@@ -124,8 +130,6 @@ footer div { display: flex; align-items: center; gap: 22px; }
   .case .wrap, .study > header, .study > section, .gallery article { grid-template-columns: minmax(0, 1fr); }
   .figures .half, .figures .third { grid-column: span 6; }
   .callout b { font-size: 12px; padding: 2px 6px; }
-  .callout.tall::after { height: 74px; }
-  .callout.tall b { bottom: 78px; }
   .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 480px) {

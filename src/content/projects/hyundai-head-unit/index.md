@@ -4,6 +4,14 @@ kind: case-study
 order: 4
 summary: A 1:1 CAD model of a car stereo, measured by hand with calipers. Marked 100%.
 cover: { src: ./hero.jpg, alt: "Render of a black car stereo with knobs, buttons and a display" }
+wireframe:
+  src: ./wireframe.png
+  alt: "Line drawing of a car stereo with two knobs, a cassette slot, preset buttons and mounting brackets"
+  callouts:
+    - { text: Tuning knob, x: 79.7, y: 44.1, side: below }
+    - { text: Cassette slot, x: 53.8, y: 49.6, side: above }
+    - { text: Preset buttons, x: 47.5, y: 60.6, side: below }
+    - { text: Mounting brackets, x: 22.0, y: 79.1, side: below }
 facts:
   - { label: Part, value: 2006 Hyundai Sonata Elite head unit }
   - { label: Year, value: "2024" }

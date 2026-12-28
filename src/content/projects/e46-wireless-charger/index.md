@@ -4,6 +4,13 @@ kind: case-study
 order: 1
 summary: A wireless phone charger that replaces the centre console tray in a BMW E46. Designed, printed, painted and fitted over two iterations.
 cover: { src: ./cup-open.jpg, alt: "Beige centre console of a BMW E46 with an open cup holder and a phone resting in an angled charging cradle" }
+wireframe:
+  src: ./wireframe.png
+  alt: "Line drawing of the wireless charger, showing its cup holder, sliding cover and angled phone cradle"
+  callouts:
+    - { text: Cup holder, x: 28, y: 65, side: below }
+    - { text: Sliding cover, x: 36, y: 52, side: above }
+    - { text: Angled phone cradle, x: 57, y: 29, side: above }
 facts:
   - { label: Vehicle, value: BMW E46 3 Series }
   - { label: Year, value: "2025" }

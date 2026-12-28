@@ -1,26 +1,26 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Figure from '../components/Figure.astro';
+import Wireframe from '../components/Wireframe.astro';
+import portrait from '../assets/habib.webp';
 import { site } from '../site';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const cases = projects.filter((p) => p.data.kind === 'case-study');
 const gallery = projects.filter((p) => p.data.kind === 'gallery');
 const lead = cases[0];
-
-// Callouts on the lead photo. Positions are percentages of the image.
-const callouts = [
-  { text: 'Cup holder', x: 30, y: 58, side: 'below' },
-  { text: 'Sliding cover', x: 41, y: 51, side: 'above' },
-  { text: 'Angled phone cradle', x: 68, y: 46, side: 'above tall' },
-];
+const [firstName, lastName] = site.name.split(' ');
 ---
 
 <Base>
   <section class="hero">
     <div class="intro">
-      <h1>{site.name}</h1>
+      <div class="portrait">
+        <Image src={portrait} alt="Habib smiling, in glasses and a wool jacket" widths={[340, 680, portrait.width]} sizes="(max-width: 900px) 58vw, 22vw" loading="eager" />
+        <h1>{firstName} <br />{lastName}</h1>
+      </div>
       <p class="lede">I design parts, then make them fit the real world.</p>
       <p>
         I study industrial design and mechanical engineering at Monash University in Melbourne. I'm looking for an
@@ -32,12 +32,7 @@ const callouts = [
       </p>
     </div>
     <a class="callout-photo" href={`/work/${lead.id}`} aria-label={`${lead.data.title}: read the case study`}>
-      <div class="plate">
-        <Figure picture={{ ...lead.data.cover, size: 'full' }} sizes="(max-width: 900px) 100vw, 64vw" eager />
-        {callouts.map((c) => (
-          <span class={`callout ${c.side}`} style={`left:${c.x}%;top:${c.y}%`} aria-hidden="true"><b>{c.text}</b></span>
-        ))}
-      </div>
+      {lead.data.wireframe && <Wireframe wireframe={lead.data.wireframe} sizes="(max-width: 900px) 100vw, 64vw" />}
       <span class="plate-caption">Wireless charger I designed, printed and fitted to a BMW E46</span>
     </a>
   </section>
