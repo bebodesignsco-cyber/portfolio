@@ -3,7 +3,7 @@ title: Handwerk impact driver
 kind: case-study
 order: 3
 dark: true
-summary: A concept impact driver for hobbyists and home users, designed around how each control feels in the hand.
+summary: A concept impact driver for a performance tool brand, designed around how each control feels in the hand.
 cover: { src: ./hero.jpg, alt: "Black and silver impact driver with yellow controls and a socket fitted" }
 wireframe:
   src: ./wireframe.png
@@ -20,16 +20,16 @@ facts:
   - { label: Tools, value: "Fusion 360, KeyShot 11" }
   - { label: Status, value: Concept }
 sections:
-  - heading: Not another site tool
+  - heading: Built for performance
     text: |
-      Most power tools are designed for professionals on site. Handwerk is a brand concept for the people who use one at home.
+      Handwerk is a brand concept for people who want performance from their tools. It takes its cues from the precision of German automotive design.
 
       My group designed a whole line of tools for the brand. The impact driver is mine.
     images:
       - { src: ./range.jpg, alt: "Six black, silver and yellow Handwerk tools around the brand name, with the impact driver at the top right", caption: "The group's Handwerk range, with my impact driver at the top right", size: full }
   - heading: Shaped in clay
     text: |
-      I modelled the driver in clay alongside the CAD, so I could hold it and reach for the controls.
+      Clay was part of the design process. I modelled the driver by hand alongside the CAD to feel the ergonomics, from the grip to the reach of each control.
     images:
       - { src: ./clay-grip.jpg, alt: "A hand gripping the clay impact driver with a finger on the trigger, in front of the CAD model on a laptop", caption: Grip and trigger, size: half }
       - { src: ./clay-dial.jpg, alt: "Two hands holding the clay model with fingers on its dial", caption: Reaching the dial, size: half }
