@@ -98,6 +98,7 @@ figcaption { padding-top: 8px; }
 .figures .third { grid-column: span 2; }
 .figures img { width: 100%; }
 .figures .half img { aspect-ratio: 3 / 2; object-fit: cover; }
+.figures .half.tall img { aspect-ratio: auto; }
 .figures .third img { aspect-ratio: 4 / 3; object-fit: contain; }
 html:not(.dark) .figures .third img { border: 1px solid var(--hair); }
 .video { grid-column: 1 / -1; justify-self: center; margin-top: 16px; width: 100%; max-width: 900px; }

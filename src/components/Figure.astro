@@ -15,7 +15,7 @@ const sizes =
 const widths = [480, 800, 1240, 2000].filter((w) => w < picture.src.width).concat(picture.src.width);
 ---
 
-<figure class={size}>
+<figure class:list={[size, { tall: picture.src.height > picture.src.width }]}>
   <Image
     src={picture.src}
     alt={picture.alt}

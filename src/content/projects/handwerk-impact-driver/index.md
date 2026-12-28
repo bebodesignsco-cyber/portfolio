@@ -16,12 +16,25 @@ wireframe:
 facts:
   - { label: Year, value: "2025" }
   - { label: Type, value: Monash University group project }
+  - { label: My role, value: Designed the impact driver }
   - { label: Tools, value: "Fusion 360, KeyShot 11" }
   - { label: Status, value: Concept }
 sections:
   - heading: Not another site tool
     text: |
       Most power tools are designed for professionals on site. Handwerk is a brand concept for the people who use one at home.
+
+      My group designed a whole line of tools for the brand. The impact driver is mine.
+    images:
+      - { src: ./range.jpg, alt: "Six black, silver and yellow Handwerk tools around the brand name, with the impact driver at the top right", caption: "The group's Handwerk range, with my impact driver at the top right", size: full }
+  - heading: Shaped in clay
+    text: |
+      I modelled the driver in clay alongside the CAD, so I could hold it and reach for the controls.
+    images:
+      - { src: ./clay-grip.jpg, alt: "A hand gripping the clay impact driver with a finger on the trigger, in front of the CAD model on a laptop", caption: Grip and trigger, size: half }
+      - { src: ./clay-dial.jpg, alt: "Two hands holding the clay model with fingers on its dial", caption: Reaching the dial, size: half }
+      - { src: ./clay-model.jpg, alt: "Grey clay model of the impact driver standing on a workbench", caption: Clay model, size: half }
+      - { src: ./clay-range.jpg, alt: "Clay models of five tools from the range on a table", caption: "The group's clay models, with mine at the top left", size: half }
   - heading: Yellow means touch
     text: |
       The body stays black and silver. The chuck, dial and trigger are picked out in yellow, so the parts you operate are the parts you see first.
@@ -35,6 +48,4 @@ sections:
     images:
       - { src: ./handle.jpg, alt: "Side profile of the textured handle", caption: Handle profile, size: half }
       - { src: ./battery.jpg, alt: "The driver with its battery partly removed", caption: Battery, size: half }
-todo:
-  - Which parts of this project were yours, and how many people were in the group?
 ---

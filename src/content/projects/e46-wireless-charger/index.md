@@ -15,7 +15,7 @@ facts:
   - { label: Vehicle, value: BMW E46 3 Series }
   - { label: Year, value: "2025" }
   - { label: Type, value: Personal project }
-  - { label: Tools, value: "Fusion 360, 3D printing" }
+  - { label: Tools, value: "Fusion 360, 3D printing in PETG" }
   - { label: Status, value: Fitted in the car }
 sections:
   - heading: A 2000s console with nowhere for a phone
@@ -37,20 +37,21 @@ sections:
     video: { src: /video/e46-iteration-1.mp4, poster: /video/e46-iteration-1.jpg, caption: "Iteration 1 charging in the car, before paint" }
   - heading: "Iteration 2: use the space properly"
     text: |
-      Iteration 1 worked, but it didn't make good use of the space. The second iteration tilts the phone into an angled cradle and adds a sliding cover for the cup holder.
+      Iteration 1 worked, but it didn't make good use of the space. The second iteration tilts the phone into an angled cradle and adds a sliding cover for the cup holder. It was also the first version to stop the phone sliding in corners.
     images:
       - { src: ./v2-sketch.jpg, alt: "Side view line sketch of the angled cradle", caption: Side view sketch, size: full }
       - { src: ./v2-closed.jpg, alt: "Render of iteration 2 with the cup holder cover closed", caption: Cover closed, size: half }
       - { src: ./v2-phone.jpg, alt: "Render of iteration 2 with the cover open and a phone in the cradle", caption: "Cover open, phone in place", size: half }
+  - heading: Wired into the car
+    text: |
+      Power is piggybacked from the car's 12 V socket, which is fed from the fuse box. A buck converter steps the voltage down for the wireless charger.
+    images:
+      - { src: ./wiring.png, alt: "Circuit diagram: the 12 V battery feeds the fuse box, then the 12 V socket. A buck converter is connected in parallel with the socket and supplies the wireless charger", caption: "Wiring diagram, redrawn from memory with IEC-style symbols", size: full }
   - heading: In the car
     text: |
-      The final part was 3D printed and painted by hand to match the interior. The phone stays in place through corners, and the console keeps its original look.
+      It took nine prints to get right. The final part was printed in PETG and painted by hand to match the interior. The phone stays in place through corners, and the console keeps its original look.
     images:
       - { src: ./cup-detail.jpg, alt: "Close view of the open cup holder beside the hazard switch", caption: Cup holder open, size: half }
       - { src: ./phone.jpg, alt: "A phone resting in the painted cradle", caption: Phone in the cradle, size: half }
     video: { src: /video/e46-iteration-2.mp4, poster: /video/e46-iteration-2.jpg, caption: Iteration 2 in use }
-todo:
-  - Which iteration first stopped the phone sliding in corners?
-  - What material was it printed in, and how many prints did it take?
-  - Add the wiring diagram mentioned in the résumé.
 ---
