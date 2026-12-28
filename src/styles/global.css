@@ -4,7 +4,8 @@
   --soft: #585d64;
   --line: #17191c;
   --hair: #cfd2d6;
-  --red: #c3142d;
+  --accent: #ff952b; /* the logo orange */
+  --accent-text: #ad4f00; /* darker, so it is readable on white */
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
   color-scheme: light;
 }
@@ -14,7 +15,8 @@
   --soft: #adb0b5;
   --line: #75797f;
   --hair: #34373b;
-  --red: #f2c61f; /* the yellow of the Handwerk controls */
+  --accent: #f2c61f; /* the yellow of the Handwerk controls */
+  --accent-text: var(--accent);
 }
 html.dark { color-scheme: dark; }
 * { box-sizing: border-box; min-width: 0; }
@@ -28,8 +30,8 @@ h1 { font-size: clamp(38px, 5.2vw, 68px); }
 h2 { font-size: clamp(26px, 3vw, 38px); }
 h3 { font-size: 22px; }
 a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
-a:hover { color: var(--red); }
-:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+a:hover { color: var(--accent-text); }
+:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
 figcaption, .plate-caption, dt { font: 13px/1.45 var(--mono); color: var(--soft); }
 figcaption { padding-top: 8px; }
 .wrap { width: min(1240px, 100% - 2 * max(16px, 3vw)); margin-inline: auto; }
@@ -37,11 +39,12 @@ figcaption { padding-top: 8px; }
 .skip:focus { left: 16px; top: 8px; z-index: 9; background: var(--bg); padding: 10px; }
 .lede { font-size: clamp(19px, 1.7vw, 23px); line-height: 1.4; }
 .button { display: inline-block; background: var(--ink); color: var(--bg); padding: 11px 20px; text-decoration: none; font-weight: 600; }
-.button:hover { background: var(--red); color: var(--bg); }
+.button:hover { background: var(--accent); color: #17191c; }
 
 .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 68px; }
 .top a { text-decoration: none; padding-block: 10px; }
-.top .name { font-weight: 650; font-stretch: 115%; }
+.top .name { display: flex; align-items: center; gap: 12px; font-weight: 650; font-stretch: 115%; }
+.logo { display: block; flex: none; height: 44px; width: auto; }
 .top nav { display: flex; gap: clamp(16px, 3vw, 34px); }
 
 /* Hero: the photo bleeds off the right edge */
@@ -54,7 +57,7 @@ figcaption { padding-top: 8px; }
 .plate img { width: 100%; }
 .plate-caption { display: block; padding: 8px 16px 0 0; }
 .callout { position: absolute; width: 0; height: 0; }
-.callout::before { content: ''; position: absolute; width: 9px; height: 9px; margin: -4.5px; border-radius: 50%; background: var(--red); }
+.callout::before { content: ''; position: absolute; width: 9px; height: 9px; margin: -4.5px; border-radius: 50%; background: var(--accent); }
 .callout::after { content: ''; position: absolute; left: -0.5px; width: 1px; height: clamp(44px, 9vw, 130px); background: #fff; }
 .callout.above::after { bottom: 4px; }
 .callout.below::after { top: 4px; }
@@ -68,8 +71,8 @@ figcaption { padding-top: 8px; }
 .case .wrap > div { display: grid; gap: 14px; justify-items: start; }
 .case img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .case:hover { color: var(--ink); }
-.more { font-weight: 600; border-bottom: 2px solid var(--red); }
-.case:hover .more { color: var(--red); }
+.more { font-weight: 600; border-bottom: 2px solid var(--accent); }
+.case:hover .more { color: var(--accent-text); }
 
 .gallery { border-top: 1px solid var(--line); padding-top: clamp(32px, 5vw, 68px); }
 .gallery article { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 20px clamp(24px, 4vw, 56px); padding-block: 32px; border-bottom: 1px solid var(--hair); }
@@ -124,5 +127,11 @@ footer div { display: flex; align-items: center; gap: 22px; }
   .callout.tall::after { height: 74px; }
   .callout.tall b { bottom: 78px; }
   .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .top { gap: 12px; font-size: 15px; }
+  .top .name { gap: 8px; line-height: 1.15; }
+  .top nav { flex: none; gap: 14px; }
+  .logo { height: 38px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
