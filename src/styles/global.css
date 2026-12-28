@@ -1,0 +1,128 @@
+:root {
+  --bg: #fff;
+  --ink: #17191c;
+  --soft: #585d64;
+  --line: #17191c;
+  --hair: #cfd2d6;
+  --red: #c3142d;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  color-scheme: light;
+}
+.dark {
+  --bg: #0b0b0c;
+  --ink: #f3f3f1;
+  --soft: #adb0b5;
+  --line: #75797f;
+  --hair: #34373b;
+  --red: #f2c61f; /* the yellow of the Handwerk controls */
+}
+html.dark { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 'Archivo Variable', system-ui, sans-serif; overflow-x: clip; }
+img, video { display: block; max-width: 100%; height: auto; }
+figure { margin: 0; }
+h1, h2, h3, p { margin: 0; text-wrap: pretty; }
+h1, h2, h3 { font-stretch: 115%; font-weight: 650; line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance; }
+h1 { font-size: clamp(38px, 5.2vw, 68px); }
+h2 { font-size: clamp(26px, 3vw, 38px); }
+h3 { font-size: 22px; }
+a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+a:hover { color: var(--red); }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+figcaption, .plate-caption, dt { font: 13px/1.45 var(--mono); color: var(--soft); }
+figcaption { padding-top: 8px; }
+.wrap { width: min(1240px, 100% - 2 * max(16px, 3vw)); margin-inline: auto; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 16px; top: 8px; z-index: 9; background: var(--bg); padding: 10px; }
+.lede { font-size: clamp(19px, 1.7vw, 23px); line-height: 1.4; }
+.button { display: inline-block; background: var(--ink); color: var(--bg); padding: 11px 20px; text-decoration: none; font-weight: 600; }
+.button:hover { background: var(--red); color: var(--bg); }
+
+.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 68px; }
+.top a { text-decoration: none; padding-block: 10px; }
+.top .name { font-weight: 650; font-stretch: 115%; }
+.top nav { display: flex; gap: clamp(16px, 3vw, 34px); }
+
+/* Hero: the photo bleeds off the right edge */
+.hero { display: grid; grid-template-columns: minmax(0, 36fr) minmax(0, 64fr); gap: clamp(24px, 4vw, 60px); align-items: end; padding-left: max(16px, 3vw, (100vw - 1240px) / 2); }
+.intro { display: grid; gap: 18px; padding-bottom: 34px; }
+.intro .lede { font-weight: 550; }
+.actions { display: flex; align-items: center; gap: 22px; padding-top: 8px; }
+.callout-photo { text-decoration: none; display: block; }
+.plate { position: relative; }
+.plate img { width: 100%; }
+.plate-caption { display: block; padding: 8px 16px 0 0; }
+.callout { position: absolute; width: 0; height: 0; }
+.callout::before { content: ''; position: absolute; width: 9px; height: 9px; margin: -4.5px; border-radius: 50%; background: var(--red); }
+.callout::after { content: ''; position: absolute; left: -0.5px; width: 1px; height: clamp(44px, 9vw, 130px); background: #fff; }
+.callout.above::after { bottom: 4px; }
+.callout.below::after { top: 4px; }
+.callout b { position: absolute; left: 0; transform: translateX(-50%); white-space: nowrap; background: #fff; color: #17191c; padding: 4px 9px; font: 13px/1.4 var(--mono); }
+.callout.above b { bottom: clamp(48px, 9vw, 134px); }
+.callout.below b { top: clamp(48px, 9vw, 134px); }
+
+.cases { margin-top: clamp(56px, 8vw, 110px); }
+.case { display: block; text-decoration: none; background: var(--bg); color: var(--ink); border-top: 1px solid var(--line); }
+.case .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 5vw, 72px); align-items: center; padding-block: clamp(32px, 5vw, 68px); }
+.case .wrap > div { display: grid; gap: 14px; justify-items: start; }
+.case img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.case:hover { color: var(--ink); }
+.more { font-weight: 600; border-bottom: 2px solid var(--red); }
+.case:hover .more { color: var(--red); }
+
+.gallery { border-top: 1px solid var(--line); padding-top: clamp(32px, 5vw, 68px); }
+.gallery article { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 20px clamp(24px, 4vw, 56px); padding-block: 32px; border-bottom: 1px solid var(--hair); }
+.gallery article:last-child { border-bottom: 0; }
+.gallery h3 { margin-bottom: 10px; }
+.strip { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 14px; }
+.strip img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.strip img[alt*='Section'], .strip img[alt*='drawing'], .strip img[alt*='CAD'], .strip img[alt*='mechanism'] { object-fit: contain; border: 1px solid var(--hair); background: #fff; }
+
+.study > header { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px 48px; align-items: end; padding-block: clamp(28px, 5vw, 64px) 32px; }
+.study > figure img { width: 100%; max-height: 78vh; object-fit: cover; }
+.study > section { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px 48px; padding-top: 28px; margin-top: clamp(48px, 7vw, 92px); border-top: 1px solid var(--line); }
+.prose { display: grid; gap: 14px; max-width: 64ch; }
+.figures { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 26px 20px; margin-top: 16px; }
+.figures .full { grid-column: span 6; }
+.figures .half { grid-column: span 3; }
+.figures .third { grid-column: span 2; }
+.figures img { width: 100%; }
+.figures .half img { aspect-ratio: 3 / 2; object-fit: cover; }
+.figures .third img { aspect-ratio: 4 / 3; object-fit: contain; }
+html:not(.dark) .figures .third img { border: 1px solid var(--hair); }
+.video { grid-column: 1 / -1; justify-self: center; margin-top: 16px; width: 100%; max-width: 900px; }
+.video video { width: 100%; max-height: 72vh; background: #000; }
+
+/* The information panel from the corner of an engineering drawing */
+.title-block { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); margin: 24px 0 0; border: 1px solid var(--line); border-width: 1px 0 0 1px; }
+.title-block div { padding: 10px 14px 12px; border: 1px solid var(--line); border-width: 0 1px 1px 0; }
+.title-block dd { margin: 2px 0 0; font-weight: 550; }
+.about .title-block { margin-top: 0; }
+.todo { margin-top: 24px; padding: 16px 20px; background: #ffe45c; color: #17191c; }
+.todo ul { margin: 6px 0 0; padding-left: 20px; }
+.rows { list-style: none; margin: 0; padding: 0; }
+.rows li { display: grid; gap: 2px; padding-block: 14px; border-bottom: 1px solid var(--hair); }
+.rows li:first-child { padding-top: 0; }
+.rows span { color: var(--soft); }
+.next { display: grid; gap: 4px; margin-top: clamp(56px, 8vw, 110px); padding-block: 26px; border-block: 1px solid var(--line); text-decoration: none; }
+.next strong { font-size: clamp(24px, 3vw, 38px); font-stretch: 115%; line-height: 1.1; }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; padding-block: 48px; margin-top: 48px; }
+footer p { font-size: clamp(20px, 2.2vw, 28px); font-weight: 600; }
+footer div { display: flex; align-items: center; gap: 22px; }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding-left: 0; }
+  .intro { padding: 20px max(16px, 3vw) 0; }
+  .plate-caption { padding-inline: max(16px, 3vw); }
+}
+@media (max-width: 700px) {
+  .case .wrap, .study > header, .study > section, .gallery article { grid-template-columns: minmax(0, 1fr); }
+  .figures .half, .figures .third { grid-column: span 6; }
+  .callout b { font-size: 12px; padding: 2px 6px; }
+  .callout.tall::after { height: 74px; }
+  .callout.tall b { bottom: 78px; }
+  .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

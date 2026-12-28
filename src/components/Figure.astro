@@ -1,0 +1,28 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  picture: { src: ImageMetadata; alt: string; caption?: string; size?: 'full' | 'half' | 'third' };
+  sizes?: string;
+  eager?: boolean;
+}
+const { picture, eager = false } = Astro.props;
+const size = picture.size ?? 'full';
+const sizes =
+  Astro.props.sizes ??
+  { full: '(max-width: 1320px) 94vw, 1240px', half: '(max-width: 700px) 94vw, 610px', third: '(max-width: 700px) 94vw, 400px' }[size];
+const widths = [480, 800, 1240, 2000].filter((w) => w < picture.src.width).concat(picture.src.width);
+---
+
+<figure class={size}>
+  <Image
+    src={picture.src}
+    alt={picture.alt}
+    widths={widths}
+    sizes={sizes}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+  />
+  {picture.caption && <figcaption>{picture.caption}</figcaption>}
+</figure>

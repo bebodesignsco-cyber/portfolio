@@ -1,0 +1,53 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Figure from '../components/Figure.astro';
+import TitleBlock from '../components/TitleBlock.astro';
+import { site } from '../site';
+
+const trike = await getEntry('projects', 'drift-trike');
+const skills = [
+  { label: 'CAD', value: 'Fusion 360, SOLIDWORKS, Onshape' },
+  { label: 'Rendering', value: 'KeyShot, Fusion 360' },
+  { label: 'Graphics', value: 'Illustrator, Photoshop' },
+  { label: 'Making', value: '3D printing, prototyping, hand finishing' },
+  { label: 'Engineering', value: 'Design for manufacture, parametric and assembly modelling' },
+  { label: 'Code', value: 'Basic Python' },
+];
+const experience = [
+  { role: 'Used vehicle sales consultant', where: 'easyauto123 (Eagers Automotive), Melbourne', when: 'August 2026 to present' },
+  { role: 'Freelance CAD designer', where: 'Bebo Designs', when: 'February 2025 to August 2026' },
+];
+---
+
+<Base title="About" description={`About ${site.name}, industrial design and mechanical engineering student in Melbourne.`}>
+  <article class="study about wrap">
+    <header>
+      <h1>I want to design cars</h1>
+      <div class="lede">
+        <p>
+          I'm Habib, a Monash University student working towards a double degree in mechanical engineering and
+          industrial design. I'm aiming to become an automotive design engineer.
+        </p>
+      </div>
+    </header>
+    {trike && <Figure picture={{ ...trike.data.cover, caption: 'The drift trike I designed and built in Year 11', size: 'full' }} eager />}
+    <section>
+      <h2>Tools and skills</h2>
+      <TitleBlock facts={skills} />
+    </section>
+    <section>
+      <h2>Experience</h2>
+      <ul class="rows">
+        {experience.map((e) => <li><strong>{e.role}</strong><span>{e.where}</span><span>{e.when}</span></li>)}
+      </ul>
+    </section>
+    <section>
+      <h2>Education</h2>
+      <ul class="rows">
+        <li><strong>Mechanical engineering and industrial design</strong><span>Monash University, Melbourne</span><span>February 2024 to present</span></li>
+        <li><strong>VCE</strong><span>Lakeview Senior College. Physics award, 2021</span><span>2021 to 2023</span></li>
+      </ul>
+    </section>
+  </article>
+</Base>

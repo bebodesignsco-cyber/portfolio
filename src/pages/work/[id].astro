@@ -1,0 +1,61 @@
+---
+import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Figure from '../../components/Figure.astro';
+import TitleBlock from '../../components/TitleBlock.astro';
+
+export async function getStaticPaths() {
+  const cases = (await getCollection('projects', (p) => p.data.kind === 'case-study')).sort(
+    (a, b) => a.data.order - b.data.order,
+  );
+  return cases.map((project, i) => ({
+    params: { id: project.id },
+    props: { project, next: cases[(i + 1) % cases.length] },
+  }));
+}
+interface Props {
+  project: CollectionEntry<'projects'>;
+  next: CollectionEntry<'projects'>;
+}
+const { project, next } = Astro.props;
+const { title, summary, dark, cover, facts, sections, todo } = project.data;
+---
+
+<Base title={title} description={summary} dark={dark}>
+  <article class="study wrap">
+    <header>
+      <h1>{title}</h1>
+      <p class="lede">{summary}</p>
+    </header>
+    <Figure picture={{ ...cover, size: 'full' }} eager />
+    <TitleBlock facts={facts} />
+    {
+      todo.length > 0 && (
+        <aside class="todo" data-todo>
+          <strong>Draft note for Habib. Remove before publishing.</strong>
+          <ul>{todo.map((t) => <li>{t}</li>)}</ul>
+        </aside>
+      )
+    }
+    {
+      sections.map((s) => (
+        <section>
+          <h2>{s.heading}</h2>
+          <div class="prose">{s.text.trim().split(/\n\s*\n/).map((t) => <p>{t}</p>)}</div>
+          {s.images.length > 0 && <div class="figures">{s.images.map((i) => <Figure picture={i} />)}</div>}
+          {s.video && (
+            <figure class="video">
+              <video controls muted loop playsinline preload="none" src={s.video.src} poster={s.video.poster} aria-label={s.video.caption} />
+              <figcaption>{s.video.caption}</figcaption>
+            </figure>
+          )}
+        </section>
+      ))
+    }
+    <a class="next" href={`/work/${next.id}`}>
+      <span>Next project</span>
+      <strong>{next.data.title}</strong>
+    </a>
+  </article>
+</Base>

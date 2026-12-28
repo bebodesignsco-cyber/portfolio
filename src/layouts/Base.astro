@@ -1,0 +1,45 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '../styles/global.css';
+import { site } from '../site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  dark?: boolean;
+}
+const { title, description = site.description, dark = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en-AU" class:list={{ dark }}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title ? `${title} | ${site.name}` : site.name}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:description" content={description} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top wrap">
+      <a class="name" href="/">{site.name}</a>
+      <nav aria-label="Main">
+        <a href="/#work">Work</a>
+        <a href="/about">About</a>
+        <a href={`mailto:${site.email}`}>Email</a>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="wrap">
+      <p>Looking for a design or engineering intern?</p>
+      <div>
+        <a class="button" href={`mailto:${site.email}`}>Email me</a>
+        <a href={site.linkedin}>LinkedIn</a>
+      </div>
+    </footer>
+  </body>
+</html>

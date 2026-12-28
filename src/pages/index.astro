@@ -1,0 +1,83 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Figure from '../components/Figure.astro';
+import { site } from '../site';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const cases = projects.filter((p) => p.data.kind === 'case-study');
+const gallery = projects.filter((p) => p.data.kind === 'gallery');
+const lead = cases[0];
+
+// Callouts on the lead photo. Positions are percentages of the image.
+const callouts = [
+  { text: 'Cup holder', x: 30, y: 58, side: 'below' },
+  { text: 'Sliding cover', x: 41, y: 51, side: 'above' },
+  { text: 'Angled phone cradle', x: 68, y: 46, side: 'above tall' },
+];
+---
+
+<Base>
+  <section class="hero">
+    <div class="intro">
+      <h1>{site.name}</h1>
+      <p class="lede">I design parts, then make them fit the real world.</p>
+      <p>
+        I study industrial design and mechanical engineering at Monash University in Melbourne. I'm looking for an
+        internship in automotive or product design.
+      </p>
+      <p class="actions">
+        <a class="button" href={`mailto:${site.email}`}>Email me</a>
+        <a href={site.linkedin}>LinkedIn</a>
+      </p>
+    </div>
+    <a class="callout-photo" href={`/work/${lead.id}`} aria-label={`${lead.data.title}: read the case study`}>
+      <div class="plate">
+        <Figure picture={{ ...lead.data.cover, size: 'full' }} sizes="(max-width: 900px) 100vw, 64vw" eager />
+        {callouts.map((c) => (
+          <span class={`callout ${c.side}`} style={`left:${c.x}%;top:${c.y}%`} aria-hidden="true"><b>{c.text}</b></span>
+        ))}
+      </div>
+      <span class="plate-caption">Wireless charger I designed, printed and fitted to a BMW E46</span>
+    </a>
+  </section>
+
+  <section id="work" class="cases" aria-label="Case studies">
+    {
+      cases.map((p) => (
+        <a class:list={['case', { dark: p.data.dark }]} href={`/work/${p.id}`}>
+          <div class="wrap">
+            <Figure
+              picture={{ ...(p === lead ? p.data.sections[0].images[0] : p.data.cover), caption: undefined, size: 'full' }}
+              sizes="(max-width: 800px) 94vw, 720px"
+            />
+            <div>
+              <h2>{p.data.title}</h2>
+              <p>{p.data.summary}</p>
+              <span class="more">Read the case study</span>
+            </div>
+          </div>
+        </a>
+      ))
+    }
+  </section>
+
+  <section class="gallery wrap">
+    <h2>More work</h2>
+    {
+      gallery.map((p) => (
+        <article>
+          <div>
+            <h3>{p.data.title}</h3>
+            <p>{p.data.summary}</p>
+          </div>
+          <div class="strip" style={`--n:${p.data.images.length + 1}`}>
+            {[p.data.cover, ...p.data.images].map((i) => (
+              <Figure picture={{ ...i, size: 'third' }} />
+            ))}
+          </div>
+        </article>
+      ))
+    }
+  </section>
+</Base>
